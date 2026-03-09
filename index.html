@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>斗图包赢王</title>
+    <meta name="description" content="30 秒内给群聊消息甩出最对味的表情包，接得越骚连击越高，发错或太慢直接冷场。" />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">微信 H5 / 社交梗挑战</div>
+          <h1>斗图包赢王</h1>
+        </div>
+        <div class="highscore-box">
+          <span>历史最高</span>
+          <strong id="bestScore">0</strong>
+        </div>
+      </header>
+
+      <main>
+        <section id="startScreen" class="panel screen active">
+          <div class="hero-card">
+            <p class="hero-kicker">群聊气氛，不靠打字，靠接图 😏</p>
+            <h2>30 秒斗图接招，回得对是气氛组，回错了就是冷场发动机。</h2>
+            <ul class="bullet-list">
+              <li>看群聊消息，3 选 1 甩表情包</li>
+              <li>部分回合会触发“老板在群里 / 长辈在群里 / 禁用表情”反转</li>
+              <li>分数、连击、热场值和冷场值一起决定你是不是斗图阎王</li>
+            </ul>
+            <div class="action-row">
+              <button id="startBtn" class="primary-btn">开始斗图</button>
+              <button id="howBtn" class="ghost-btn">玩法说明</button>
+            </div>
+          </div>
+          <div id="howPanel" class="mini-rules hidden">
+            <h3>怎么玩</h3>
+            <ol>
+              <li>每回合会出现一条群聊消息和 3 个回复选项。</li>
+              <li>选最合适的表情包回复，越准连击越高。</li>
+              <li>回错会涨冷场值；冷场拉满直接寄。</li>
+              <li>热场值高时会触发加成，战绩文案更能装。</li>
+            </ol>
+          </div>
+        </section>
+
+        <section id="gameScreen" class="screen hidden">
+          <div class="hud-grid">
+            <div class="stat-card"><span>得分</span><strong id="scoreValue">0</strong></div>
+            <div class="stat-card"><span>连击</span><strong id="comboValue">0</strong></div>
+            <div class="stat-card"><span>剩余时间</span><strong id="timeValue">30.0</strong></div>
+          </div>
+
+          <div class="bar-stack">
+            <div class="bar-block">
+              <div class="bar-label-row"><span>热场值</span><span id="heatText">0 / 100</span></div>
+              <div class="bar heat"><div id="heatBar" class="bar-fill"></div></div>
+            </div>
+            <div class="bar-block">
+              <div class="bar-label-row"><span>冷场值</span><span id="coldText">0 / 100</span></div>
+              <div class="bar cold"><div id="coldBar" class="bar-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="chat-panel panel">
+            <div class="chat-head">
+              <div>
+                <div class="chat-title">群聊现场</div>
+                <div id="specialRule" class="special-rule">无特殊压力，正常发挥。</div>
+              </div>
+              <div id="streakTag" class="streak-tag">手感平平</div>
+            </div>
+
+            <div class="bubble-wrap">
+              <div class="avatar">群</div>
+              <div class="message-card">
+                <div class="sender-row">
+                  <span id="senderName">阿强</span>
+                  <span id="topicTag" class="topic-tag">摸鱼群</span>
+                </div>
+                <p id="messageText" class="message-text">群消息加载中…</p>
+              </div>
+            </div>
+
+            <div id="feedbackBanner" class="feedback-banner">准备开整。</div>
+          </div>
+
+          <div id="choicesBox" class="choices"></div>
+        </section>
+
+        <section id="resultScreen" class="panel screen hidden">
+          <div class="result-card">
+            <p class="hero-kicker">本局战绩</p>
+            <h2 id="resultTitle">斗图阎王</h2>
+            <p id="resultSummary" class="result-summary"></p>
+
+            <div class="result-metrics">
+              <div><span>最终得分</span><strong id="finalScore">0</strong></div>
+              <div><span>最高连击</span><strong id="finalCombo">0</strong></div>
+              <div><span>正确次数</span><strong id="finalCorrect">0</strong></div>
+              <div><span>历史最高</span><strong id="finalBest">0</strong></div>
+            </div>
+
+            <textarea id="shareText" readonly></textarea>
+
+            <div class="action-row">
+              <button id="copyBtn" class="primary-btn">复制战绩文案</button>
+              <button id="restartBtn" class="ghost-btn">再来一把</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
